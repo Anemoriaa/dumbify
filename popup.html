@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📘</div>
+    <div class="tagline">Dumbify: the web guide for the rest of us</div>
+  </div>
+  
+  <div class="panel toggle-container">
+    <span class="toggle-label">Simplify Text</span>
+    <label class="toggle">
+      <input type="checkbox" id="toggleSwitch">
+      <span class="slider"></span>
+    </label>
+  </div>
+  
+  <div class="panel level-container">
+    <div class="level-label">Simplification Level:</div>
+    <div class="level-buttons">
+      <button class="level-btn" data-level="basic">Basic</button>
+      <button class="level-btn active" data-level="medium">Medium</button>
+      <button class="level-btn" data-level="advanced">Advanced</button>
+    </div>
+  </div>
+  
+  <div class="panel stats" id="stats">Ready to simplify</div>
+
+  <div class="panel summary-card">
+    <div class="summary-header">
+      <span class="summary-title">Page Cheat Sheet</span>
+      <span class="summary-status" id="summaryStatus"></span>
+    </div>
+    <div class="summary-body" id="summaryContent">Tap below to get the gist.</div>
+    <button class="summary-btn" id="summaryButton">Summarize Page</button>
+  </div>
+  
+  <div class="footer">
+    <a href="#" class="options-link" id="optionsLink">More Options</a>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

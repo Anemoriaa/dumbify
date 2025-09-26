@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dumbify Options</title>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 28px;
+      background: linear-gradient(150deg, #0a0a0c, #1a1a1d);
+      color: #f3f3f3;
+    }
+    
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      color: #f5f5f5;
+    }
+    
+    .logo {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    
+    h1 {
+      color: #f5f5f5;
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      color: rgba(245, 245, 245, 0.7);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .section {
+      margin-bottom: 24px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .section h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #f5f5f5;
+    }
+
+    .option-group {
+      margin-bottom: 16px;
+    }
+
+    .option-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: rgba(245, 245, 245, 0.85);
+    }
+    
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #f3f3f3;
+    }
+    
+    .radio-option input[type="radio"] {
+      margin: 0;
+    }
+    
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: #f3f3f3;
+    }
+    
+    .checkbox-option input[type="checkbox"] {
+      margin: 0;
+    }
+
+    .description {
+      font-size: 13px;
+      color: rgba(245, 245, 245, 0.65);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .ai-settings input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      font-size: 13px;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      color: #f5f5f5;
+    }
+
+    .ai-settings {
+      display: none;
+    }
+
+    .save-btn {
+      background: #f5f5f5;
+      color: #0a0a0c;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .save-btn:hover {
+      background: #ffffff;
+    }
+
+    .save-btn:disabled {
+      background: rgba(120, 120, 120, 0.5);
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-left: 16px;
+      font-size: 14px;
+      color: #a3e635;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .status.show {
+      opacity: 1;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: rgba(245, 245, 245, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">📘</div>
+      <h1>Dumbify Field Guide</h1>
+      <p class="subtitle">Tweak the cheat-sheet machine to fit your brain.</p>
+    </div>
+
+    <div class="section">
+      <h3>Simplification Level</h3>
+      <div class="option-group">
+        <label class="option-label">How bold should Dumbify swing the plain-English hammer?</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="level" value="basic">
+            <span>Basic</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="level" value="medium" checked>
+            <span>Medium</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="level" value="advanced">
+            <span>Advanced</span>
+          </label>
+        </div>
+        <div class="description">
+          <strong>Basic:</strong> Swap jargon for friendly words<br>
+          <strong>Medium:</strong> Basic + tidier sentences<br>
+          <strong>Advanced:</strong> Maximum plain-speak—great for legalese
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Content Filtering</h3>
+      <div class="option-group">
+        <label class="option-label">Where should Dumbify work its magic?</label>
+        <label class="checkbox-option">
+          <input type="checkbox" id="simplifyArticles" checked>
+          <span>Article content</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" id="simplifyComments" checked>
+          <span>Comments and discussions</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" id="simplifyUI">
+          <span>UI text and buttons</span>
+        </label>
+        <div class="description">
+          Mix and match what gets dumbified. UI text covers menus, buttons, and navigation bits.
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Advanced Settings</h3>
+      <div class="option-group">
+        <label class="checkbox-option">
+          <input type="checkbox" id="preserveFormatting" checked>
+          <span>Keep bold/italic flair</span>
+        </label>
+        <div class="description">
+          Leave emphasis alone while we rewrite the words.
+        </div>
+      </div>
+      
+      <div class="option-group">
+        <label class="checkbox-option">
+          <input type="checkbox" id="autoEnable">
+          <span>Flip on automatically</span>
+        </label>
+        <div class="description">
+          Fire up Dumbify the moment you land on a new site.
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label class="checkbox-option">
+          <input type="checkbox" id="enableAI">
+          <span>Call in the local AI sidekick</span>
+        </label>
+        <div class="description">
+          Tough paragraph? Kick it to a free on-device model (Ollama, etc.) for a smarter rewrite. Nothing leaves your machine.
+        </div>
+      </div>
+
+      <div class="option-group ai-settings" id="aiSettings">
+        <label class="option-label" for="aiEndpoint">Local inference endpoint</label>
+        <input type="text" id="aiEndpoint" placeholder="http://localhost:11434/api/generate" />
+        <div class="description">
+          Must accept a JSON POST with <code>prompt</code> and reply with <code>text</code>/<code>response</code>. Ollama defaults work great.
+        </div>
+
+        <label class="option-label" for="aiModel">Model name</label>
+        <input type="text" id="aiModel" placeholder="llama3" />
+        <div class="description">
+          Used for Ollama-style APIs. Leave blank to let the server pick its favorite.
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="save-btn" id="saveBtn">Save Settings</button>
+      <span class="status" id="status">Settings saved!</span>
+    </div>
+
+    <div class="footer">
+      Transform complex text into simple, easy-to-understand language
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
